@@ -5,6 +5,9 @@
 > ICML 2026
 
 [![Venue](https://img.shields.io/badge/ICML-2026-purple)](https://icml.cc/)
+[![arXiv](https://img.shields.io/badge/arXiv-2504.02918-b31b1b.svg)](https://arxiv.org/abs/2504.02918)
+[![Website](https://img.shields.io/badge/🌐-Website-blue)](https://physics-from-video.github.io/morpheus-bench/)
+[![Dataset on HF](https://huggingface.co/datasets/huggingface/badges/resolve/main/dataset-on-hf-md.svg)](https://huggingface.co/datasets/physics-from-video/morpheus-real-world)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 > **MORPHEUS** :
