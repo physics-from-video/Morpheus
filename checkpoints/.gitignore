@@ -1,0 +1,4 @@
+# Do not commit the large SAM2 checkpoint; fetch it with download_ckpts.sh
+*.pt
+!.gitignore
+!download_ckpts.sh

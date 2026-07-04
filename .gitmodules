@@ -1,0 +1,3 @@
+[submodule "sam2"]
+	path = sam2
+	url = https://github.com/physics-from-video/sam2_local.git

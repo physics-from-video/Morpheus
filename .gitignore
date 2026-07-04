@@ -1,0 +1,25 @@
+# Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# SAM2 checkpoint (downloaded via checkpoints/download_ckpts.sh, ~900 MB)
+checkpoints/*.pt
+
+# Downloaded data and results
+data/
+results/
+_validate_scratch/
+
+# Collision debug artifacts (written to CWD by the collision mass estimator)
+collision_gifs*/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

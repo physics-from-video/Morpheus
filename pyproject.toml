@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "morpheus-physics"
+version = "0.1.0"
+description = "Morpheus: evaluating Newtonian mechanics in video generative models with real physical systems"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "physics-from-video" }]
+dependencies = [
+    # Core numerics / IO
+    "numpy",
+    "pandas",
+    "scipy",
+    "pillow",
+    "matplotlib",
+    "opencv-python",
+    "scikit-learn",
+    "scikit-image",
+    "natsort",
+    "imageio[ffmpeg]",
+    # Deep learning + tracking/depth models
+    # (torch / torchvision / hydra-core are also pulled in editable via the sam2 submodule;
+    #  they are listed here so `pip install -e .` alone gives a working scoring env.)
+    "torch",
+    "torchvision",
+    "transformers",
+    "hydra-core>=1.3",
+    # Data download
+    "huggingface_hub[hf_transfer]",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+morpheus-track-and-score = "morpheus.cli.track_and_score:main"
+morpheus-resize = "morpheus.cli.resize:main"
+morpheus-download-data = "morpheus.cli.download_data:main"
+
+[tool.setuptools.packages.find]
+include = ["morpheus*"]
+
+[tool.setuptools.package-data]
+"morpheus.scoring" = ["*.pt"]
