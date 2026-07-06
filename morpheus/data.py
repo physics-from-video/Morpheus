@@ -1,8 +1,12 @@
-"""Download the Morpheus real-world video dataset from the Hugging Face Hub.
+"""Download the Morpheus video dataset from the Hugging Face Hub.
 
-The dataset is a Hugging Face *dataset* repo laid out as
-``<real-world-subdir>/<experiment>/<video_dir>/{frames_for_tracking, info.json, ...}``,
-which is exactly the tree :func:`morpheus.pipeline.process_all_videos` expects.
+The dataset repo holds both the real-world reference footage
+(``real-world-cropped/<experiment>/<video_dir>/...``) and the resized generated-model
+videos (``<conditioning>/<model>/<prompt_type>/<experiment>/<video_dir>/...``). Either
+layout is exactly the tree :func:`morpheus.pipeline.process_all_videos` expects. The
+default only fetches the real-world split; pass ``allow_patterns`` (e.g.
+``["single_frame_conditioning/WAN-2.1/**"]``) to fetch a generated model instead, or
+``None`` for everything.
 
 Authentication uses the ``HF_TOKEN`` environment variable (or an explicit ``token``
 argument). No token is ever hard-coded.

@@ -75,6 +75,30 @@ Each video gets a `results/.../combined_scores.json`. Real-world footage is the
 benchmark's upper bound: Dynamical Score ~0.96–0.99, Physical Invariance ≥0.90, with no
 discarded samples.
 
+## Score a generated model (Wan example)
+
+The same dataset repo also hosts the resized generated-model videos, laid out as
+`<conditioning>/<model>/<prompt_type>/<experiment>/<video_dir>/`. Select a model's split
+with `--allow-patterns` and score it exactly like the real-world footage:
+
+```bash
+# 1. Download just the Wan-2.1 split.
+morpheus-download-data --local-dir ./data_wan \
+    --allow-patterns "single_frame_conditioning/WAN-2.1/**" "keyframe_interpolation/WAN-2.1/**"
+
+# 2. Track + score (note --methods / --conditioning select the generated tree).
+morpheus-track-and-score \
+    --input-dir ./data_wan --output-dir ./results_wan \
+    --methods WAN-2.1 \
+    --conditioning single_frame_conditioning keyframe_interpolation \
+    --calculate-scores
+```
+
+Narrow the `--allow-patterns` to fetch less (e.g.
+`"single_frame_conditioning/WAN-2.1/plain/falling_ball/**"` for a single experiment), or
+pass `--allow-patterns all` to download the entire dataset (real-world + every generated
+model).
+
 ## The two scores
 
 Each video receives two independent physics scores (both in `[0, 1]`, higher is better):

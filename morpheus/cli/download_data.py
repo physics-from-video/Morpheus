@@ -1,8 +1,15 @@
-"""CLI: download the Morpheus real-world video dataset from the Hugging Face Hub.
+"""CLI: download the Morpheus video dataset from the Hugging Face Hub.
 
-The dataset is public — no token is required. Example::
+The dataset is public — no token is required. By default it fetches the real-world
+split::
 
     morpheus-download-data --local-dir ./data
+
+The same repo also holds the resized generated-model videos; select one with
+``--allow-patterns`` (or ``--allow-patterns all`` for everything)::
+
+    morpheus-download-data --local-dir ./data_wan \
+        --allow-patterns "single_frame_conditioning/WAN-2.1/**" "keyframe_interpolation/WAN-2.1/**"
 
 Setting HF_TOKEN is optional and only helps avoid anonymous-download rate limits::
 
