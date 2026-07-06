@@ -134,7 +134,7 @@ scripts/install_env.sh # one installer for CUDA and MPS/CPU
 configs/, checkpoints/ # SAM2 config + (downloaded) checkpoint
 prompts/               # prompts, reference images, and SAM2 click labels
 generation/Wan/        # reference for regenerating model videos
-sam2/                  # SAM2 submodule (physics-from-video/sam2_local)
+sam2/                  # SAM2 submodule (physics-from-video/sam2_local, pinned to 412c70c)
 ```
 
 ## Citation

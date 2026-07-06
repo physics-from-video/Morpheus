@@ -23,14 +23,21 @@ echo "==> Repo root: $REPO_ROOT"
 echo "==> SAM2_BUILD_CUDA=$SAM2_BUILD_CUDA"
 
 # 1. Fetch the pinned SAM2 checkout (git submodule; falls back to a plain clone).
+#    The submodule already records this exact commit; the clone fallback checks it
+#    out explicitly so a plain `git clone` (default HEAD) still lands on the same
+#    SAM2 source used for the reported results.
+SAM2_COMMIT="412c70ccf2e9ff47798d052d93cd5aab1eb39351"
 if [ ! -e sam2/setup.py ]; then
     if [ -f .gitmodules ] && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-        echo "==> Initialising sam2 submodule"
-        git submodule update --init --recursive sam2 || \
+        echo "==> Initialising sam2 submodule (pinned to $SAM2_COMMIT)"
+        git submodule update --init --recursive sam2 || {
             git clone https://github.com/physics-from-video/sam2_local.git sam2
+            git -C sam2 checkout "$SAM2_COMMIT"
+        }
     else
-        echo "==> Cloning sam2"
+        echo "==> Cloning sam2 (pinned to $SAM2_COMMIT)"
         git clone https://github.com/physics-from-video/sam2_local.git sam2
+        git -C sam2 checkout "$SAM2_COMMIT"
     fi
 fi
 

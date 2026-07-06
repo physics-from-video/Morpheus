@@ -22,7 +22,8 @@ morpheus-track-and-score --help
 `scripts/install_env.sh`:
 
 1. initialises the pinned **SAM2** checkout (the `sam2/` git submodule, a fork that
-   builds without CUDA when `SAM2_BUILD_CUDA=0`),
+   builds without CUDA when `SAM2_BUILD_CUDA=0`, pinned to commit `412c70c` — the exact
+   SAM2 source used for the reported results),
 2. creates a virtual environment (`uv` if available, else `python -m venv`),
 3. installs SAM2 and the `morpheus` package,
 4. downloads the SAM2.1 checkpoint (~900 MB) into `checkpoints/`.
